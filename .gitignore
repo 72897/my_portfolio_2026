@@ -55,3 +55,4 @@ task.md
 
 # local design scratch (mockups, reference screenshots)
 /.artifacts/
+!.env.example
