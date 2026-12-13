@@ -15,10 +15,10 @@ import { CHAT_MAX_HISTORY, CHAT_MAX_MESSAGE_CHARS, chatSchema } from "@/app/api/
 import { RESUME_PDF_URL } from "@/app/api/_lib/static-data";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "openai/gpt-oss-120b";
 const GROQ_TIMEOUT_MS = 20_000;
-const DEFAULT_MAX_TOKENS = 400;
-const MAX_TOKENS_LIMIT = 800;
+const DEFAULT_MAX_TOKENS = 700;
+const MAX_TOKENS_LIMIT = 1200;
 const REQUESTS_PER_MINUTE = 15;
 
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
@@ -149,6 +149,7 @@ export async function POST(req: Request) {
       return jsonError(503, "The chat assistant is not configured on this server");
     }
 
+    const model = process.env.GROQ_MODEL || DEFAULT_MODEL;
     let response: Response;
     try {
       response = await fetch(GROQ_URL, {
@@ -158,7 +159,7 @@ export async function POST(req: Request) {
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: process.env.GROQ_MODEL || DEFAULT_MODEL,
+          model,
           // The system prompt is fixed on the server; a prompt sent by the
           // client is never used.
           messages: [
@@ -172,6 +173,8 @@ export async function POST(req: Request) {
           max_completion_tokens: Math.round(
             clamp(body.maxTokens ?? DEFAULT_MAX_TOKENS, 16, MAX_TOKENS_LIMIT)
           ),
+          // gpt-oss models think before answering, and that counts towards the limit
+          ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
           stream: false,
         }),
         signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
