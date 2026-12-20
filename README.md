@@ -4,6 +4,17 @@ Personal resume and portfolio site of Kunal Singh, live at https://www.kunaltech
 
 Public pages: home, about, skills, experience, projects, GitHub and LeetCode stats, certificates, blog, resume and contact. An admin panel under `/admin` edits the same content in MongoDB.
 
+## The problem it solves
+
+A PDF resume is out of date a week after it is sent and cannot show working projects. Changing a portfolio site usually means changing code.
+
+**What users run into**
+
+- Recruiters have a minute and need the main facts first
+- Links to old projects are dead
+- Every new certificate or job needs a new deployment
+- A site that depends on its database is empty when the database is down
+
 ## Stack
 
 - Next.js 16 (App Router) and React 19, TypeScript
@@ -33,6 +44,7 @@ The public pages work without a database: they fall back to the content in `src/
 | `GITHUB_USERNAME`, `LEETCODE_USERNAME` | Profile handles |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL |
 | `GROQ_API_KEY` | Chat endpoint (`/api/chat`) |
+| `GROQ_MODEL` | Chat model, optional |
 | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN`, `LINKEDIN_API_VERSION` | Importing LinkedIn posts into the blog |
 
 `GITHUB_TOKEN` is optional. When set, `/api/github` uses it for a higher GitHub API rate limit.
