@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -22,9 +21,9 @@
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
 
-  --font-heading: 'Archivo', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: var(--font-archivo), 'Archivo', sans-serif;
+  --font-body: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
@@ -865,9 +864,9 @@ main#main-content {
   border: 1px solid rgba(27, 27, 27, 0.14);
   border-radius: clamp(1.8rem, 4vw, 3.25rem);
   background:
-    linear-gradient(180deg, rgba(8, 13, 24, 0.04), rgba(8, 13, 24, 0.32)),
-    linear-gradient(90deg, rgba(250, 249, 245, 0.24), rgba(250, 249, 245, 0.02)),
-    url("/hero-bg-anime-ship.webp") 74% 54% / cover no-repeat;
+    radial-gradient(circle at 84% 12%, rgba(37, 99, 235, 0.22), transparent 19rem),
+    radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.12), transparent 18rem),
+    linear-gradient(135deg, #242424, #111111);
   box-shadow:
     0 26px 80px rgba(24, 24, 24, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.38);
@@ -1478,10 +1477,6 @@ main > section:not(:first-child)::after {
    every card 99px down out of its own grid row - which the last card then spent
    overhanging the bottom of the section. */
 
-.editorial-capability-card {
-  min-height: 23rem;
-}
-
 .editorial-project-card {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.68), transparent 46%),
@@ -1568,8 +1563,7 @@ main > section:first-child:not(.home-hero, .editorial-hero)::before {
   border-color: rgba(27, 27, 27, 0.1);
   border-radius: clamp(2rem, 5vw, 4rem);
   background:
-    linear-gradient(135deg, rgba(255, 253, 248, 0.86), rgba(255, 253, 248, 0.94) 58%),
-    url("/section-bg-ai.webp") center / cover no-repeat;
+    linear-gradient(135deg, #fffdf8, #fefcf6 58%);
   box-shadow: 0 28px 86px rgba(24, 24, 24, 0.07);
   transform: none;
 }
@@ -1815,9 +1809,9 @@ body::after {
 .hero-art-card {
   border-color: rgba(27, 27, 27, 0.15);
   background:
-    linear-gradient(180deg, rgba(248, 252, 255, 0.04), rgba(8, 13, 24, 0.28)),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(250, 249, 245, 0.02)),
-    url("/hero-bg-anime-ship.webp") 74% 54% / cover no-repeat;
+    radial-gradient(circle at 84% 12%, rgba(37, 99, 235, 0.22), transparent 19rem),
+    radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.12), transparent 18rem),
+    linear-gradient(135deg, #242424, #111111);
   box-shadow:
     0 28px 82px rgba(24, 24, 24, 0.14),
     0 4px 0 rgba(24, 24, 24, 0.045),
@@ -1931,8 +1925,7 @@ body::after {
 main > section:first-child:not(.home-hero, .editorial-hero)::before {
   border-color: rgba(27, 27, 27, 0.11);
   background:
-    linear-gradient(135deg, rgba(255, 253, 248, 0.9), rgba(255, 250, 240, 0.88) 62%),
-    url("/section-bg-ai.webp") center / cover no-repeat;
+    linear-gradient(135deg, #fffdf8, #fef9ef 62%);
 }
 
 @media (max-width: 768px) {
@@ -2007,13 +2000,12 @@ body::after {
 .hero-art-card {
   border-color: rgba(27, 27, 27, 0.14);
   background:
-    linear-gradient(180deg, rgba(250, 249, 245, 0.06), rgba(24, 24, 24, 0.32)),
-    linear-gradient(90deg, rgba(250, 249, 245, 0.28), rgba(250, 249, 245, 0.02)),
-    url("/hero-bg-anime-ship.webp") 74% 54% / cover no-repeat !important;
+    radial-gradient(circle at 84% 12%, rgba(37, 99, 235, 0.22), transparent 19rem),
+    radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.12), transparent 18rem),
+    linear-gradient(135deg, #242424, #111111) !important;
   box-shadow:
     0 28px 82px rgba(24, 24, 24, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  filter: saturate(0.78) contrast(1.04);
 }
 
 .hero-art-card::before {

@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -7,6 +7,14 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
+const breadcrumbs = jsonLdScript(breadcrumbJsonLd([{ name: "Contact", path: "/contact" }]));
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* After the page: shared styles target `main > section:first-child`. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbs }} />
+    </>
+  );
 }

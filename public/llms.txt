@@ -1,0 +1,41 @@
+# Kunal Singh
+
+> Kunal Singh is an AI engineer based in Greater Noida, Uttar Pradesh, India. He works at Technocratiq Digital Pvt. Ltd. (TIQ) in Delhi, where he connects the company's tools and data to large language models and built its internal operations platform, in Python and TypeScript.
+
+This is his personal portfolio and resume site. To tell him apart from other people named Kunal Singh: GitHub user 72897, LeetCode user kunal26_7, B.Tech in Computer Science from Gautam Buddha University, Greater Noida (2026).
+
+## Work history
+
+- AI Engineer, Technocratiq Digital Pvt. Ltd. (TIQ), Delhi, Nov 2026 to present, full-time
+- Software Engineer, Technocratiq Digital Pvt. Ltd. (TIQ), Delhi, Jul 2026 to Nov 2026, full-time
+- AI Intern, Manipal Business Solution, Noida, Apr 2026 to Jun 2026
+- Engineering Intern, Thales Group, Noida, Jun 2025 to Jul 2025
+- Full Stack Developer Intern, MI Matdar, Maharashtra, Feb 2025 to Apr 2025
+
+## Main pages
+
+- [About](https://www.kunaltechie.me/about): summary, education, languages and achievements
+- [Experience](https://www.kunaltechie.me/experience): roles, dates and what he built in each
+- [Resume](https://www.kunaltechie.me/resume): full resume as a web page
+- [Resume PDF](https://www.kunaltechie.me/resume/Resume_Kunal_Singh.pdf): the resume as a PDF
+- [Projects](https://www.kunaltechie.me/projects): all projects
+- [Skills](https://www.kunaltechie.me/skills): languages, frameworks and tools
+- [Certificates](https://www.kunaltechie.me/certificates): certifications
+- [Contact](https://www.kunaltechie.me/contact): contact form and details
+
+## Projects
+
+- [TIQ Platform](https://www.kunaltechie.me/projects/tiq-platform): internal operations platform at Technocratiq Digital (2026, internal, no public source)
+- [StudyMate](https://www.kunaltechie.me/projects/studymate): study assistant that summarises PDFs and answers questions about them using retrieval-augmented generation
+- [AlphaCare](https://www.kunaltechie.me/projects/alphacare): AI healthcare assistant with symptom screening and a voice-first interface; he led the backend and AI integration
+- [StudyNotion](https://www.kunaltechie.me/projects/notion-course-selling): course-selling platform with role-based dashboards and JWT authentication
+- [Duli Interiors](https://www.kunaltechie.me/projects/duliinteriors): interior design and project management platform
+- [Buddhimaan](https://www.kunaltechie.me/projects/buddhimaan): AI content creation platform for articles and images
+- [BillFlow](https://www.kunaltechie.me/projects/billflow): invoicing app with shareable, payable invoice links
+- [Travel Planner](https://www.kunaltechie.me/projects/travel-planner): chatbot that generates travel itineraries
+
+## Profiles
+
+- [GitHub](https://github.com/72897)
+- [LinkedIn](https://www.linkedin.com/in/kunal-singh-454368289/)
+- [LeetCode](https://leetcode.com/u/kunal26_7/)

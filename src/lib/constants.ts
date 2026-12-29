@@ -15,9 +15,12 @@ import type {
 
 export const siteConfig = {
   name: "Kunal Singh",
-  title: "Software Engineer: AI automation and full-stack web",
+  title: "AI Engineer: LLM tooling and full-stack automation",
   description:
-    "Software engineer at Technocratiq Digital, where I build the company's internal operations platform and the automations that run on it. I work across Python and TypeScript: REST integrations, scheduled jobs, LLM features and the dashboards people use every day. B.Tech in Computer Science, Gautam Buddha University (2026).",
+    "AI engineer at Technocratiq Digital in Delhi, where I connect the company's tools and data to large language models so staff can work in plain language. I joined as a software engineer and built the internal platform that runs its client, SEO, analytics, social, HR and sales operations. I work across Python and TypeScript. B.Tech in Computer Science, Gautam Buddha University (2026).",
+  // Third person and self-contained, so it still says who it is about when quoted alone.
+  bio:
+    "Kunal Singh is an AI engineer based in Greater Noida, Uttar Pradesh, India. He works at Technocratiq Digital Pvt. Ltd. (TIQ) in Delhi, where he joined as a software engineer in July 2026 and built the agency's internal operations platform, and since November 2026 leads its AI and LLM work: connecting the company's tools and data to large language models through MCP so staff can work in plain language. He works mainly in Python and TypeScript. Before that he interned at Manipal Business Solution, Thales Group and MI Matdar. His B.Tech in Computer Science is from Gautam Buddha University, Greater Noida (2026).",
   url: "https://www.kunaltechie.me",
   email: "kunalsingh203001@gmail.com",
   phone: "+91 9456473642",
@@ -41,7 +44,6 @@ export const navLinks = [
   { name: "GitHub", href: "/github" },
   { name: "LeetCode", href: "/leetcode" },
   { name: "Certificates", href: "/certificates" },
-  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -71,13 +73,17 @@ export const skillCategories = [
     skills: [
       { name: "Node.js", icon: "server" },
       { name: "Express.js", icon: "route" },
+      { name: "FastAPI", icon: "zap" },
       { name: "REST API design", icon: "network" },
     ],
   },
   {
     category: "Data",
     skills: [
+      { name: "PostgreSQL", icon: "database" },
+      { name: "MySQL", icon: "database" },
       { name: "MongoDB", icon: "database" },
+      { name: "Redis", icon: "server" },
       { name: "SQL", icon: "table" },
       { name: "ChromaDB", icon: "search" },
       { name: "Firebase", icon: "flame" },
@@ -115,6 +121,7 @@ export const skillCategories = [
     skills: [
       { name: "Git", icon: "git-merge" },
       { name: "GitHub", icon: "github" },
+      { name: "Docker", icon: "server" },
       { name: "Postman", icon: "send" },
       { name: "Google Sheets", icon: "sheet" },
       { name: "Vercel", icon: "zap" },
@@ -125,32 +132,59 @@ export const skillCategories = [
 export const experiences: IExperience[] = [
   {
     company: "Technocratiq Digital Pvt. Ltd. (TIQ)",
-    role: "Software Engineer",
+    role: "AI Engineer",
     type: "Full-time",
     location: "Delhi",
-    startDate: "Jul 2026",
+    startDate: "Nov 2026",
     endDate: "Present",
     current: true,
     bullets: [
-      "Build and maintain TIQ, the agency's internal operations platform: one dashboard for clients and projects, analytics, SEO, leads, sales, HR and task automation, with per-page role-based access.",
-      "Shipped 47+ automations across marketing, CRM, analytics, lead generation and internal operations, running as Python jobs, n8n and Dify workflows and an event outbox, each with run history and failure logs.",
-      "Integrated Google Analytics 4, Google Search Console, SE Ranking, Publer, Flowlu (tasks and CRM) and Zoho Cliq through their REST APIs, with scheduled sync jobs and job locking to keep reporting data current.",
-      "Built scheduled reporting on top of Flowlu tasks: morning and evening digests, a weekly workload report, reminders and sales pipeline snapshots delivered to the team.",
-      "Built lead-generation tools: Google Maps and LinkedIn lead finders with batch jobs, enrichment, an approval step before each run and consent tracking, plus influencer discovery for social campaigns.",
-      "Exposed the platform to AI assistants through an MCP server, so staff can query analytics and manage tasks in plain language; every write goes through a preview and an explicit approval, under the user's own permissions.",
-      "Built the HR module: employee records, onboarding and offboarding checklists, access requests with approvals and an audit log.",
+      "Promoted to lead AI and LLM work: connecting the company's tools and data to large language models so staff can work in plain language.",
+      "Enabled natural-language access to live business data through 158 MCP tools for Claude, secured by OAuth 2.1 per-user sign-in and page-level permissions.",
+      "Consolidated Google and Meta campaign reporting into 21 tools across 2 ad platforms with an Ads Intelligence connector gated by human approval.",
+      "Prevented hallucinated figures in AI-written reports by grounding Groq narratives against source data.",
+      "Migrated 7 customer web apps to MySQL hosting with zero data loss, hardening admin panels and Gemini-powered features.",
     ],
     technologies: [
       "Python",
       "TypeScript",
-      "Node.js",
-      "Next.js",
-      "REST APIs",
-      "n8n",
-      "Dify",
       "MCP",
-      "GA4 API",
-      "Search Console API",
+      "OAuth 2.1",
+      "Claude",
+      "Groq API",
+      "Gemini API",
+      "Google Ads API",
+      "Meta Ads API",
+      "MySQL",
+    ],
+  },
+  {
+    company: "Technocratiq Digital Pvt. Ltd. (TIQ)",
+    role: "Software Engineer",
+    type: "Full-time",
+    location: "Delhi",
+    startDate: "Jul 2026",
+    endDate: "Nov 2026",
+    current: false,
+    bullets: [
+      "Built the internal automation platform that runs the agency's client, SEO, analytics, social, HR and sales operations.",
+      "Unified 7 business modules on 1 platform running 20+ Docker services, built with FastAPI, Next.js, PostgreSQL and Redis.",
+      "Connected 6 external systems: Google Analytics 4, Search Console, SE Ranking, Publer, Zoho Cliq and Flowlu CRM.",
+      "Replaced manual follow-ups with 5 recurring task reports and 7 daily deadline reminders sent to team chat.",
+      "Generated prospects from 3 sources (Google Maps, LinkedIn, influencer discovery) using scrapers on queued workers.",
+      "Safeguarded releases with 1,590+ backend tests, code audits, Prometheus/Grafana monitoring and deployment SOPs.",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "TypeScript",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "REST APIs",
+      "Prometheus",
+      "Grafana",
     ],
   },
   {
@@ -207,10 +241,10 @@ export const projects: IProject[] = [
   {
     title: "TIQ Platform",
     slug: "tiq-platform",
-    description: "Internal operations platform for a digital marketing agency.",
+    description: "Internal operations platform for a digital marketing agency: analytics, SEO, tasks, sales, leads and HR in one dashboard, with an MCP server for AI assistants.",
     longDescription:
-      "The internal operations platform of a digital marketing agency. It puts client records, analytics, SEO tracking, tasks, sales, leads, social scheduling and HR behind one dashboard, and includes an MCP server that exposes the platform to AI assistants with per-user permissions.",
-    techStack: ["Next.js", "TypeScript", "Node.js", "Python", "n8n", "Dify", "MCP", "REST APIs"],
+      "TIQ Platform is the internal operations platform of Technocratiq Digital, a digital marketing agency in Delhi. It puts client records, analytics, SEO tracking, tasks, sales, leads, social scheduling and HR behind one dashboard, and includes an MCP server that exposes the platform to AI assistants with per-user permissions.",
+    techStack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "MCP", "n8n", "Dify"],
     features: [
       "Client Hub: client profiles, connected accounts, onboarding and saved analyses",
       "Analytics: GA4 and Search Console reporting with scheduled AI-written reports",
@@ -254,20 +288,20 @@ export const projects: IProject[] = [
     slug: "alphacare",
     description: "AI healthcare assistant with real-time symptom screening and a voice-first interface.",
     longDescription:
-      "A healthcare assistant that screens symptoms in real time through a voice-first interface and gives personalised feedback. I led the backend and the AI integration with Google Gemini and the Vapi API. The voice interaction flow improved by 45% and engagement rose by 35%.",
+      "A healthcare assistant that screens symptoms in real time through a voice-first interface and gives personalised feedback. I led the backend and the AI integration with Google Gemini and the Deepgram voice agent. The voice interaction flow improved by 45% and engagement rose by 35%.",
     techStack: [
       "Next.js",
       "React.js",
       "Node.js",
       "Firebase",
       "Tailwind CSS",
-      "Vapi API",
+      "Deepgram",
       "Google Gemini",
       "TypeScript",
     ],
     features: [
       "Real-time symptom screening",
-      "Voice-first interface built on the Vapi API",
+      "Voice-first interface built on the Deepgram voice agent",
       "Personalised feedback",
       "Voice interaction flow improved by 45%",
       "Engagement up 35%",
@@ -311,10 +345,9 @@ export const projects: IProject[] = [
       "An interior design and project management platform. Clients explore AI concept moodboards, sketch rooms on a 2D floor planner with live area calculation, get area-based estimates and print-ready proposals, and book consultations.",
     techStack: [
       "Next.js",
-      "Python",
-      "Google Gemini",
       "TypeScript",
-      "Node.js",
+      "Supabase",
+      "Google Gemini",
       "Tailwind CSS",
       "Three.js",
     ],
@@ -337,16 +370,15 @@ export const projects: IProject[] = [
     slug: "buddhimaan",
     description: "AI content creation platform for article writing and image generation.",
     longDescription:
-      "An AI content creation platform for writing articles and generating images. Built with Next.js, Node.js, Express.js, MongoDB and the OpenAI API.",
+      "An AI content creation platform for writing articles and generating images. Built with React.js, Node.js, Express.js and PostgreSQL, using the OpenAI and Google Gemini APIs.",
     techStack: [
-      "Next.js",
       "React.js",
       "Node.js",
-      "MongoDB",
       "Express.js",
+      "PostgreSQL",
       "OpenAI API",
+      "Google Gemini",
       "Tailwind CSS",
-      "TypeScript",
     ],
     features: ["Article writing", "Image generation"],
     githubUrl: "https://github.com/72897/Bhuddhimaan",
@@ -364,7 +396,7 @@ export const projects: IProject[] = [
       "Invoicing app: build an invoice, send a link the client can pay without signing in, and track what is paid, outstanding and overdue.",
     longDescription:
       "An invoicing app that covers the full cycle from drafting an invoice to getting paid. Clients open a shareable link and pay without creating an account, and the dashboard shows earnings, outstanding amounts and overdue invoices.",
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Gemini API", "Groq API"],
+    techStack: ["Next.js", "Node.js", "PostgreSQL", "Groq API"],
     features: [
       "Automated invoice numbering and server-side calculations",
       "Shareable invoices with payment and overdue tracking",
@@ -439,7 +471,7 @@ export const languages: ILanguage[] = [
 
 export const achievements: string[] = [
   "Led a team to the finals in 3+ hackathons",
-  "Solved 150+ problems on LeetCode and GeeksforGeeks",
+  "Solved 250+ problems on LeetCode and GeeksforGeeks",
   "Volunteered at MotoGP Bharat 2023 (event and logistics coordination)",
 ];
 

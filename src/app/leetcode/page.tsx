@@ -1,36 +1,33 @@
-"use client";
-
 import { ExternalLink } from "lucide-react";
 import { LiveStatsUnavailable } from "@/components/shared/live-stats-unavailable";
 import { PageHeader } from "@/components/shared/page-header";
-import { useLiveStats } from "@/components/shared/use-live-stats";
 import { siteConfig } from "@/lib/constants";
+import { fetchLeetCodeStats } from "@/lib/leetcode-stats";
 import type { LeetCodeStats } from "@/types";
 
 function hasLeetCodeData(stats: LeetCodeStats) {
   return stats.totalSolved > 0;
 }
 
-export default function LeetCodePage() {
-  const result = useLiveStats<LeetCodeStats>("/api/leetcode", hasLeetCodeData);
+// Rendered on the server so the numbers are in the HTML crawlers read; refreshed hourly.
+export const revalidate = 3600;
+
+export default async function LeetCodePage() {
+  const stats = await fetchLeetCodeStats();
 
   return (
     <>
       <PageHeader
         title="LeetCode"
-        description={`Problems solved by @${siteConfig.leetcodeUsername}, loaded from LeetCode.`}
+        description={`${siteConfig.name} practises data structures and algorithms on LeetCode as @${siteConfig.leetcodeUsername}. Problems solved by difficulty, loaded from LeetCode.`}
       />
 
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          {result.status === "loading" ? (
-            <p role="status" className="py-16 text-center text-sm text-muted-foreground">
-              Loading LeetCode stats
-            </p>
-          ) : result.status === "unavailable" ? (
-            <LiveStatsUnavailable service="LeetCode" profileUrl={siteConfig.links.leetcode} />
+          {stats && hasLeetCodeData(stats) ? (
+            <LeetCodeStatsView stats={stats} />
           ) : (
-            <LeetCodeStatsView stats={result.data} />
+            <LiveStatsUnavailable service="LeetCode" profileUrl={siteConfig.links.leetcode} />
           )}
         </div>
       </section>

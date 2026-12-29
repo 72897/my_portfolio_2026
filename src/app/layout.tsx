@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Archivo, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
@@ -17,6 +18,22 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 
+// Self-hosted at build time: no render-blocking request to Google Fonts.
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+// One colour: the site renders the same light palette in both colour schemes.
+export const viewport: Viewport = { themeColor: "#faf9f5" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -26,6 +43,7 @@ export const metadata: Metadata = {
   description: defaultDescription,
   keywords: [
     siteConfig.name,
+    "AI Engineer",
     "Software Engineer",
     "AI automation",
     "Full-stack developer",
@@ -38,6 +56,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // Set in the host's environment after adding the site in Search Console.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   // "./" resolves to each route's own path, so every page self-canonicalizes.
   alternates: { canonical: "./" },
   openGraph: {
@@ -65,7 +90,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary print:bg-white print:text-black">
         <ThemeProvider>
           <script

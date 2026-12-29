@@ -1,6 +1,7 @@
 "use client";
 
 import { experiences as fallbackExperiences } from "@/lib/constants";
+import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { useRemoteList } from "@/components/shared/use-remote-list";
 import { cn } from "@/lib/utils";
@@ -26,8 +27,14 @@ export default function ExperiencePage() {
     <>
       <PageHeader
         title="Experience"
-        description="Where I have worked and what I built there, most recent first."
-      />
+        description="AI Engineer at Technocratiq Digital in Delhi. Before that, internships at Manipal Business Solution, Thales Group and MI Matdar."
+      >
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/resume" className="anime-btn">Resume</Link>
+          <Link href="/projects/tiq-platform" className="anime-btn-outline">TIQ Platform details</Link>
+          <Link href="/contact" className="anime-btn-outline">Contact</Link>
+        </div>
+      </PageHeader>
 
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -48,7 +55,7 @@ export default function ExperiencePage() {
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <h2 className="text-xl font-bold font-[family-name:var(--font-heading)] text-foreground">
-                      {exp.role}
+                      {exp.role}, {exp.company}
                     </h2>
                     {exp.current ? (
                       <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
@@ -57,7 +64,6 @@ export default function ExperiencePage() {
                     ) : null}
                   </div>
 
-                  <p className="mt-1 text-sm font-medium text-primary">{exp.company}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {[
                       [start, end].filter(Boolean).join(" to "),

@@ -4,7 +4,13 @@ import { notFound } from "next/navigation";
 import dbConnect from "@/lib/db";
 import Project from "@/models/Project";
 import { projects as fallbackProjects, siteConfig } from "@/lib/constants";
-import { absoluteUrl, jsonLdScript, pageMetadata } from "@/lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  clipDescription,
+  jsonLdScript,
+  pageMetadata,
+} from "@/lib/seo";
 import type { IProject } from "@/types";
 import { ProjectDetailView } from "./project-detail-view";
 
@@ -37,8 +43,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Project Not Found", robots: { index: false } };
 
   const metadata = pageMetadata({
-    title: project.title,
-    description: project.description,
+    // Name the stack in the title: people search for the project by what it is built with.
+    title: project.techStack?.length
+      ? `${project.title} (${project.techStack.slice(0, 3).join(", ")})`
+      : project.title,
+    description: clipDescription(
+      project.description.length >= 90
+        ? project.description
+        : project.longDescription || project.description
+    ),
     path: `/projects/${project.slug}`,
   });
   return {
@@ -58,24 +71,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const url = absoluteUrl(`/projects/${project.slug}`);
   const externalLinks = [project.liveUrl, project.githubUrl].filter(Boolean);
   const projectJsonLd = jsonLdScript({
-    "@type": "SoftwareApplication",
+    // Not SoftwareApplication: that type needs price and rating data to be valid.
+    "@type": project.githubUrl ? "SoftwareSourceCode" : "CreativeWork",
     "@id": `${url}#project`,
     name: project.title,
     description: project.longDescription || project.description,
     url,
-    applicationCategory: "WebApplication",
-    operatingSystem: "Web",
+    ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+    ...(project.year ? { dateCreated: project.year } : {}),
     keywords: project.techStack?.join(", "),
     ...(project.image ? { image: absoluteUrl(project.image) } : {}),
     ...(externalLinks.length > 0 ? { sameAs: externalLinks } : {}),
     author: { "@id": `${siteConfig.url}/#person`, "@type": "Person", name: siteConfig.name, url: siteConfig.url },
   });
 
+  const breadcrumbs = jsonLdScript(
+    breadcrumbJsonLd([
+      { name: "Projects", path: "/projects" },
+      { name: project.title, path: `/projects/${project.slug}` },
+    ])
+  );
+
   return (
     <>
       <ProjectDetailView project={project} />
       {/* After the view: shared styles target `main > section:first-child`. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: projectJsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbs }} />
     </>
   );
 }

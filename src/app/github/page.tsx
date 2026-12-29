@@ -1,37 +1,34 @@
-"use client";
-
 import { BookOpen, Star } from "lucide-react";
 import { Github } from "@/components/shared/brand-icons";
 import { LiveStatsUnavailable } from "@/components/shared/live-stats-unavailable";
 import { PageHeader } from "@/components/shared/page-header";
-import { useLiveStats } from "@/components/shared/use-live-stats";
 import { siteConfig } from "@/lib/constants";
+import { fetchGitHubStats } from "@/lib/github-stats";
 import type { GitHubStats } from "@/types";
 
 function hasGitHubData(stats: GitHubStats) {
   return stats.publicRepos > 0 || (stats.topRepos?.length ?? 0) > 0;
 }
 
-export default function GitHubPage() {
-  const result = useLiveStats<GitHubStats>("/api/github", hasGitHubData);
+// Rendered on the server so the numbers are in the HTML crawlers read; refreshed hourly.
+export const revalidate = 3600;
+
+export default async function GitHubPage() {
+  const stats = await fetchGitHubStats();
 
   return (
     <>
       <PageHeader
         title="GitHub"
-        description={`Public repositories and languages for @${siteConfig.githubUsername}, loaded from the GitHub API.`}
+        description={`${siteConfig.name} publishes his code on GitHub as @${siteConfig.githubUsername}. Public repositories and languages, loaded from the GitHub API.`}
       />
 
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          {result.status === "loading" ? (
-            <p role="status" className="py-16 text-center text-sm text-muted-foreground">
-              Loading GitHub stats
-            </p>
-          ) : result.status === "unavailable" ? (
-            <LiveStatsUnavailable service="GitHub" profileUrl={siteConfig.links.github} />
+          {stats && hasGitHubData(stats) ? (
+            <GitHubStatsView stats={stats} />
           ) : (
-            <GitHubStatsView stats={result.data} />
+            <LiveStatsUnavailable service="GitHub" profileUrl={siteConfig.links.github} />
           )}
         </div>
       </section>

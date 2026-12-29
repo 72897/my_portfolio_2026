@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Code2, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "./theme-toggle";
 
 const primaryLinks = [
   { name: "About", href: "/about" },
@@ -20,7 +19,6 @@ const moreLinks = [
   { name: "Certificates", href: "/certificates" },
   { name: "GitHub", href: "/github" },
   { name: "LeetCode", href: "/leetcode" },
-  { name: "Blog", href: "/blog" },
 ];
 
 const contactLink = { name: "Contact", href: "/contact" };
@@ -110,7 +108,7 @@ export function Navbar() {
             <span className="brand-mark">
               <Code2 size={17} aria-hidden="true" />
             </span>
-            <span className="hidden text-sm font-bold tracking-[-0.03em] sm:inline">
+            <span className="text-sm font-bold tracking-[-0.03em]">
               Kunal<span className="text-primary">/</span>Singh
             </span>
           </Link>
@@ -186,7 +184,6 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <ThemeToggle />
 
             <Link href={contactLink.href} className="nav-cta hidden sm:inline-flex">
               {contactLink.name}

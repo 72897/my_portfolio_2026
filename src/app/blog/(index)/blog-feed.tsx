@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Linkedin } from "@/components/shared/brand-icons";
@@ -67,28 +67,8 @@ function PostCard({ post }: { post: IBlog }) {
   );
 }
 
-export default function BlogPage() {
-  const [posts, setPosts] = useState<IBlog[]>([]);
-  const [loading, setLoading] = useState(true);
+export function BlogFeed({ posts }: { posts: IBlog[] }) {
   const [activeFilter, setActiveFilter] = useState<FeedFilter>("all");
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch("/api/blog")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data: unknown) => {
-        if (!cancelled && Array.isArray(data)) setPosts(data as IBlog[]);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const linkedinCount = posts.filter((post) => post.source === "linkedin").length;
   const filters: { value: FeedFilter; label: string; count: number }[] = [
@@ -108,11 +88,7 @@ export default function BlogPage() {
 
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          {loading ? (
-            <p role="status" className="py-16 text-center text-sm text-muted-foreground">
-              Loading posts
-            </p>
-          ) : posts.length === 0 ? (
+          {posts.length === 0 ? (
             <div className="anime-card mx-auto max-w-xl rounded-2xl p-8 text-center">
               <h2 className="text-xl font-bold font-[family-name:var(--font-heading)] text-foreground">
                 No posts yet

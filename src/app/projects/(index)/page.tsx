@@ -75,7 +75,7 @@ export default function ProjectsPage() {
               placeholder="Search projects"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="anime-input w-full py-1.5 pl-10 pr-4 text-xs"
+              className="anime-input w-full py-1.5 pl-10! pr-4 text-xs"
             />
           </div>
         </div>

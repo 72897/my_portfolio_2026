@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import dbConnect from "@/lib/db";
 import Blog from "@/models/Blog";
 import { siteConfig } from "@/lib/constants";
-import { absoluteUrl, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import type { IBlog } from "@/types";
 import { BlogPostView } from "./blog-post-view";
 
@@ -50,6 +50,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     ...metadata,
     keywords: post.tags,
+    // Short posts mirrored from LinkedIn are for readers, not for search.
+    ...(post.source === "linkedin" ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       ...metadata.openGraph,
       type: "article",
@@ -78,17 +80,25 @@ export default async function BlogDetailPage({ params }: PageProps) {
     datePublished: post.publishedAt ?? post.createdAt,
     dateModified: post.updatedAt ?? post.publishedAt ?? post.createdAt,
     keywords: post.tags?.join(", "),
-    image: post.coverImage || absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(post.coverImage || "/opengraph-image"),
     author: { "@id": `${siteConfig.url}/#person`, "@type": "Person", name: siteConfig.name, url: siteConfig.url },
     publisher: { "@id": `${siteConfig.url}/#person` },
     isPartOf: { "@id": `${siteConfig.url}/#website` },
   });
+
+  const breadcrumbs = jsonLdScript(
+    breadcrumbJsonLd([
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ])
+  );
 
   return (
     <>
       <BlogPostView post={post} />
       {/* After the view: shared styles target `main > section:first-child`. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbs }} />
     </>
   );
 }

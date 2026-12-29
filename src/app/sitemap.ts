@@ -9,18 +9,19 @@ export const revalidate = 3600;
 
 type SlugDoc = { slug: string; updatedAt?: Date };
 
-const staticPaths = [
-  "",
-  "/about",
-  "/skills",
-  "/experience",
-  "/projects",
-  "/github",
-  "/leetcode",
-  "/certificates",
-  "/blog",
-  "/contact",
-  "/resume",
+// Priority is a hint about which pages matter most relative to each other.
+const staticPaths: { path: string; priority: number }[] = [
+  { path: "", priority: 1.0 },
+  { path: "/about", priority: 0.9 },
+  { path: "/experience", priority: 0.9 },
+  { path: "/projects", priority: 0.9 },
+  { path: "/resume", priority: 0.8 },
+  { path: "/skills", priority: 0.7 },
+  { path: "/certificates", priority: 0.6 },
+  { path: "/blog", priority: 0.6 },
+  { path: "/contact", priority: 0.5 },
+  { path: "/github", priority: 0.4 },
+  { path: "/leetcode", priority: 0.4 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -28,10 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // No lastModified here: stamping every static page with the build time
   // teaches crawlers to ignore the field.
-  const staticUrls: MetadataRoute.Sitemap = staticPaths.map((path) => ({
+  const staticUrls: MetadataRoute.Sitemap = staticPaths.map(({ path, priority }) => ({
     url: `${baseUrl}${path}`,
-    changeFrequency: "weekly",
-    priority: path === "" ? 1.0 : 0.8,
+    changeFrequency: "monthly",
+    priority,
   }));
 
   // /projects/[slug] serves a project from the database or, failing that, from
@@ -44,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await dbConnect();
 
-    const blogs = await Blog.find({ published: true }).select("slug updatedAt").lean<SlugDoc[]>();
+    const blogs = await Blog.find({ published: true, source: { $ne: "linkedin" } }).select("slug updatedAt").lean<SlugDoc[]>();
     blogUrls = blogs.map((blog) => ({
       url: `${baseUrl}/blog/${blog.slug}`,
       lastModified: blog.updatedAt,
@@ -58,6 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch (error) {
     console.error("Sitemap generation database error:", error);
+    // At runtime, keep serving the last good sitemap rather than caching a partial one.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
   }
 
   const projectUrls: MetadataRoute.Sitemap = [...projectModified].map(([slug, lastModified]) => ({
@@ -67,5 +70,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticUrls, ...blogUrls, ...projectUrls];
+  // An empty blog index is not worth a crawl; list it once there are posts.
+  const pages = blogUrls.length
+    ? staticUrls
+    : staticUrls.filter((entry) => entry.url !== `${baseUrl}/blog`);
+
+  return [...pages, ...blogUrls, ...projectUrls];
 }

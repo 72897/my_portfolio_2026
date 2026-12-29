@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Github } from "@/components/shared/brand-icons";
@@ -30,6 +30,13 @@ export function ProjectDetailView({ project }: { project: IProject }) {
           </h1>
           <p className="mt-4 max-w-3xl text-base text-muted-foreground md:text-lg">
             {project.description}
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            From the portfolio of{" "}
+            <Link href="/about" className="underline underline-offset-4">
+              Kunal Singh
+            </Link>
+            {project.role ? `. Role: ${project.role}` : ""}.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -78,7 +85,18 @@ export function ProjectDetailView({ project }: { project: IProject }) {
               </div>
             ) : null}
 
-            {project.image ? (
+            {project.image?.startsWith("/") ? (
+              <Image
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                width={1600}
+                height={900}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                priority
+                className="block h-auto w-full rounded-xl border border-border"
+              />
+            ) : project.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={project.image}
                 alt={`Screenshot of ${project.title}`}

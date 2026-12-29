@@ -31,7 +31,7 @@ export function Footer() {
               Kunal<span className="text-primary">/</span>Singh
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
-              Software engineer working on AI automation and full-stack web.
+              AI engineer working on LLM tooling and full-stack automation.
               Based in {siteConfig.location}.
             </p>
             <a

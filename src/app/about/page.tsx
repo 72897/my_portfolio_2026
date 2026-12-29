@@ -29,7 +29,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHeader title="About" description={siteConfig.title} />
+      <PageHeader title="About Kunal Singh" description={siteConfig.title} />
 
       <section className="py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
@@ -38,7 +38,7 @@ export default function AboutPage() {
               Summary
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-              {siteConfig.description}
+              {siteConfig.bio}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/experience" className="anime-btn">
@@ -46,6 +46,9 @@ export default function AboutPage() {
               </Link>
               <Link href="/resume" className="anime-btn-outline">
                 Resume
+              </Link>
+              <Link href="/contact" className="anime-btn-outline">
+                Contact
               </Link>
             </div>
           </div>

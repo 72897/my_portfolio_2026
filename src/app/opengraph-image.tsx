@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kunal Singh, Software Engineer: AI automation and full-stack web";
+export const alt = "Kunal Singh, AI Engineer: LLM tooling and full-stack automation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,11 +26,11 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.05 }}>Kunal Singh</div>
           <div style={{ marginTop: 20, fontSize: 44, color: "#c4b5fd" }}>
-            Software Engineer
+            AI Engineer
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#a5a8c0" }}>
-          AI automation and full-stack web · Python · TypeScript · Next.js
+          LLM tooling and full-stack automation · Python · TypeScript · Next.js
         </div>
       </div>
     ),

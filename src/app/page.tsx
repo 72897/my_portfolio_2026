@@ -28,6 +28,7 @@ import {
   siteConfig,
   skillCategories,
 } from "@/lib/constants";
+import { jsonLdScript, profilePageJsonLd } from "@/lib/seo";
 
 const RAIL_SECTIONS = [
   { id: "hero", label: "Top" },
@@ -56,16 +57,23 @@ const featuredProjects = projects
   )
   .slice(0, FEATURED_LIMIT);
 
+const heroFacts = [
+  currentRole ? { label: "Role", value: `${currentRole.role}, Technocratiq Digital` } : null,
+  { label: "Focus", value: "MCP tools, LLM integrations and internal platforms" },
+  { label: "Works in", value: "Python and TypeScript" },
+  { label: "Education", value: "B.Tech Computer Science, Gautam Buddha University" },
+].filter((fact) => fact !== null);
+
 const glanceFacts = [
   {
     icon: Layers3,
-    value: "47+",
-    label: "Automations shipped",
-    note: "Marketing, CRM, analytics, lead generation and internal operations at Technocratiq Digital.",
+    value: "158",
+    label: "MCP tools",
+    note: "Giving staff plain-language access to live business data at Technocratiq Digital.",
   },
   {
     icon: Code2,
-    value: "150+",
+    value: "250+",
     label: "Problems solved",
     note: "On LeetCode and GeeksforGeeks.",
   },
@@ -127,7 +135,7 @@ function HeroSection() {
   return (
     <section id="hero" className="editorial-hero scroll-mt-24">
       <div className="editorial-container hero-layout">
-        <ScrollReveal>
+        {/* No reveal animation here: the hero must be readable before JavaScript runs. */}
           <div className="hero-copy-card flex max-w-4xl flex-col items-start text-left">
             {currentRole ? (
               <span className="editorial-eyebrow">
@@ -136,11 +144,14 @@ function HeroSection() {
               </span>
             ) : null}
 
-            <p className="mt-8 font-mono text-sm font-bold uppercase tracking-[0.18em]">
-              {siteConfig.name}
-            </p>
-            <h1 className="editorial-display mt-3 text-[length:clamp(2.4rem,4.6vw,4.25rem)]!">
-              {siteConfig.title}
+            <h1 className="mt-8">
+              <span className="block font-mono text-sm font-bold uppercase tracking-[0.18em]">
+                {siteConfig.name}
+              </span>
+              <span className="sr-only">, </span>
+              <span className="editorial-display mt-3 block text-[length:clamp(2.4rem,4.6vw,4.25rem)]!">
+                {siteConfig.title}
+              </span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
@@ -174,18 +185,36 @@ function HeroSection() {
                 <Github className="size-4" aria-hidden="true" />
                 GitHub
               </a>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="anime-btn-outline"
+              >
+                <Linkedin className="size-4" aria-hidden="true" />
+                LinkedIn
+              </a>
             </div>
           </div>
-        </ScrollReveal>
 
-        <ScrollReveal delay={0.08}>
-          <div className="hero-art-card" aria-hidden="true">
+          <div className="hero-art-card">
+            <dl className="relative z-[2] grid gap-7 p-7 pb-32 sm:p-9 sm:pb-36">
+              {heroFacts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white/60">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1.5 text-lg font-semibold leading-snug text-[#fffdf8]">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <div className="hero-art-card__caption">
               <span>Based in</span>
               <strong>{siteConfig.location}</strong>
             </div>
           </div>
-        </ScrollReveal>
       </div>
     </section>
   );
@@ -285,7 +314,10 @@ function AboutSection() {
               What I do.
             </h2>
             <p className="mt-7 text-base leading-8 text-muted-foreground">
-              {siteConfig.description}
+              I joined Technocratiq Digital as a software engineer in July 2026 and built the
+              agency&apos;s internal operations platform. Since November 2026 I lead its AI and LLM
+              work, connecting the company&apos;s tools and data to large language models through
+              MCP. Before that I interned at Manipal Business Solution, Thales Group and MI Matdar.
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               {education.map((edu) => (
@@ -691,6 +723,8 @@ function ContactSection() {
   );
 }
 
+const profileJsonLd = jsonLdScript(profilePageJsonLd);
+
 export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
@@ -704,6 +738,7 @@ export default function HomePage() {
       <ProjectsSection />
       <CredentialsSection />
       <ContactSection />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profileJsonLd }} />
     </div>
   );
 }
